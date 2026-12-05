@@ -136,7 +136,7 @@
     "round_currency": true,
     "favicon": "shopify://shop_images/IndyVogue-Logo_9a5dfcdf-3470-4526-a8c9-2982ca256dc3.svg",
     "home_keywords": "designer indian sarees online, indian wedding sarees online, ethnic sarees online, designer silk sarees, buy indian sarees online, buy sarees from india, traditional sarees. latest sarees collection, ethnic wear for women",
-    "general_discount_tiers": "7500:500,10000:1000,25001:10%",
+    "general_discount_tiers": "25000:10%",
     "excluded_discount_collections": [
       "designer-bags",
       "stole"
