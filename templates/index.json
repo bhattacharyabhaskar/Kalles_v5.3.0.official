@@ -20,7 +20,7 @@
             "image_mb": "shopify://shop_images/Holiday10_Banner_Mobile_1080x1350_173e505d-175a-45a6-abdf-44e998765c30.jpg",
             "url": "",
             "banner_target": false,
-            "color_scheme": "scheme-77e4ef58-56a9-4631-876a-12098ba7d57d",
+            "color_scheme": "scheme-c5d07187-e90f-456c-8bd9-e02cbea91dd5",
             "content_position_type": "container",
             "position_x": 50,
             "position_y": 50,
@@ -95,6 +95,26 @@
               },
               "blocks": {}
             },
+            "text_z7NfNB": {
+              "type": "text",
+              "name": "t:blocks.text.name",
+              "settings": {
+                "text": "<p>On orders over $250 USD</p>",
+                "hidden_br_mobile": false,
+                "hidden_on_mobile": false,
+                "ffamily": "",
+                "text_size": "lg",
+                "line_height": "",
+                "font_weight": "normal",
+                "text_color": "hdt-s-text",
+                "countdown": "2025-12-30 15:00:00",
+                "txt_day": "days",
+                "font_size_text_lg": 16,
+                "font_size_text": 14,
+                "letter_spacing_text": 0
+              },
+              "blocks": {}
+            },
             "spacer_FNg4w8": {
               "type": "spacer",
               "settings": {
@@ -141,6 +161,7 @@
             "text_TwH4U4",
             "spacer_BWBzqc",
             "heading_hFcGHP",
+            "text_z7NfNB",
             "spacer_FNg4w8",
             "button_WYL6Fb"
           ]
