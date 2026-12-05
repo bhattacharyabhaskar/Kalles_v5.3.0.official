@@ -15,6 +15,7 @@
         "slide_item_Fk9P6f": {
           "type": "_slide-item",
           "name": "t:sections.slideshow.blocks.slide.name",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Luxury_Red_Saree_Black_Friday_Banner.webp",
             "image_mb": "shopify://shop_images/Luxurious_Maroon_Silk_and_Gold_Brocade_Frame.webp",
@@ -148,7 +149,6 @@
         "slide_item_ftpiW4": {
           "type": "_slide-item",
           "name": "t:sections.slideshow.blocks.slide.name",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Festive_Diya_Portrait_in_Silk_Saree.webp",
             "image_mb": "shopify://shop_images/Festive_Diya_Offering_Portrait.webp",
