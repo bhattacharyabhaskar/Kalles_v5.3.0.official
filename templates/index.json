@@ -15,10 +15,9 @@
         "slide_item_Fk9P6f": {
           "type": "_slide-item",
           "name": "t:sections.slideshow.blocks.slide.name",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Luxury_Red_Saree_Black_Friday_Banner.webp",
-            "image_mb": "shopify://shop_images/Luxurious_Maroon_Silk_and_Gold_Brocade_Frame.webp",
+            "image": "shopify://shop_images/Holiday10_Banner_Desktop_1920x1080_802ea4cd-9a05-42c1-8413-ad977f59020e.jpg",
+            "image_mb": "shopify://shop_images/Holiday10_Banner_Mobile_1080x1350_173e505d-175a-45a6-abdf-44e998765c30.jpg",
             "url": "",
             "banner_target": false,
             "color_scheme": "scheme-77e4ef58-56a9-4631-876a-12098ba7d57d",
@@ -54,7 +53,7 @@
             "text_TwH4U4": {
               "type": "text",
               "settings": {
-                "text": "<p>🎁 UP TO 25% OFF 🎁</p>",
+                "text": "<p>🎄SPECIAL HOLIDAY SALE</p>",
                 "hidden_br_mobile": false,
                 "hidden_on_mobile": false,
                 "ffamily": "",
@@ -83,7 +82,7 @@
             "heading_hFcGHP": {
               "type": "heading",
               "settings": {
-                "heading": "<p><strong>Special Black Friday Sale!</strong></p>",
+                "heading": "<p><strong>FLAT 10% OFF</strong></p>",
                 "hidden_br_mobile": false,
                 "hidden_on_mobile": false,
                 "line_height": "hdt-lh-1",
@@ -149,6 +148,7 @@
         "slide_item_ftpiW4": {
           "type": "_slide-item",
           "name": "t:sections.slideshow.blocks.slide.name",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Festive_Diya_Portrait_in_Silk_Saree.webp",
             "image_mb": "shopify://shop_images/Festive_Diya_Offering_Portrait.webp",
