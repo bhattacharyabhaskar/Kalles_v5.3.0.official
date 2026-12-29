@@ -147,11 +147,6 @@
         "disabled": false,
         "settings": {}
       },
-      "10533623496951086041": {
-        "type": "shopify://apps/criteo-sales-growth-ads/blocks/theme-extension/b74e0e19-7ecc-4a61-b469-888ea2cdf8f5",
-        "disabled": false,
-        "settings": {}
-      },
       "1513253815146976218": {
         "type": "shopify://apps/omnisend-email-marketing-sms/blocks/app-embed/44704aa2-794f-4c5d-8c8e-039c841158e9",
         "disabled": false,
@@ -159,6 +154,11 @@
       },
       "7313114205116804392": {
         "type": "shopify://apps/propel-replays/blocks/app-embed/64fbaaa3-2d4a-49f3-aba7-86e92e44999f",
+        "disabled": true,
+        "settings": {}
+      },
+      "10533623496951086041": {
+        "type": "shopify://apps/criteo-sales-growth-ads/blocks/theme-extension/b74e0e19-7ecc-4a61-b469-888ea2cdf8f5",
         "disabled": true,
         "settings": {}
       }
