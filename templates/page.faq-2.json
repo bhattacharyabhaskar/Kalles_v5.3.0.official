@@ -114,7 +114,7 @@
             "open": false,
             "icon": "none",
             "title": "Does IndyVogue offer free shipping on sarees?",
-            "content": "<p>Yes, IndyVogue offers free shipping on all sarees.</p>"
+            "content": "<p>Yes. Orders over $75 USD ship free, and all our sarees qualify. We also cover duties on US orders.</p>"
           },
           "blocks": {}
         },
@@ -244,7 +244,7 @@
             "open": false,
             "icon": "none",
             "title": "What is IndyVogue’s return and exchange policy?",
-            "content": "<p>Returns or exchanges are accepted only in specific cases such as damaged or defective items. Customized products including stitched blouses and pre-stitched sarees are generally non-returnable. Please review the full return policy on our website before placing your order.</p>"
+            "content": "<p>All sarees can be returned, including customized and sale sarees. Contact us within 48 hours of delivery and return the saree within 7 days of receiving it. A 5% restocking fee applies, but is waived if the saree is defective. Please review the full return policy on our website before placing your order.</p>"
           },
           "blocks": {}
         },
@@ -254,7 +254,7 @@
             "open": false,
             "icon": "none",
             "title": "What should I do if I receive a damaged item?",
-            "content": "<p>If your order arrives damaged, please contact us within 48 hours of delivery with clear photos of the item and packaging. Our team will review the issue and work to resolve it quickly.</p>"
+            "content": "<p>If your order arrives damaged, please contact us within 48 hours of delivery with clear photos of the item and packaging. Return the saree within 7 days of receiving it. The 5% restocking fee is waived for defective sarees.</p>"
           },
           "blocks": {}
         },
