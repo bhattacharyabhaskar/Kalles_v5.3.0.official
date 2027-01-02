@@ -1,0 +1,7 @@
+{%- assign ivy_reviews_script_url = 'https://localimpact.com/js/v2/embed.js?id=1f20bba7a0b19c74df97d87d1a9e782a' -%}
+<div class="ivy-store-reviews-embed"{% if lazy_load %} data-reviews-script="{{ ivy_reviews_script_url }}"{% endif %}>
+  <div data-romw-token="J9GdCnFEqEj4nlQT1H7Clc7baq4MaB7FUSgf85NbjriRhepuNa"></div>
+</div>
+{%- unless lazy_load -%}
+  <script src="{{ ivy_reviews_script_url }}" type="text/javascript" defer></script>
+{%- endunless -%}

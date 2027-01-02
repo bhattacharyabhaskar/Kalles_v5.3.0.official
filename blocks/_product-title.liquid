@@ -5,7 +5,31 @@
 	if product == blank
 		continue
 	endif
+  assign ivy_short_title = product.metafields.custom.short_display_title.value | strip
+  assign ivy_subtitle = product.metafields.custom.subtitle.value | strip
+  assign ivy_product_type = product.type
+  if section.settings.ivy_mobile_pdp and product.type == 'Saree'
+    assign ivy_product_type = ''
+    assign ivy_fabric = product.metafields.saree.fabric_type | metafield_text | downcase
+    assign ivy_category = product.metafields.saree.type.value | strip
+    assign ivy_category_lower = ivy_category | downcase
+    if ivy_fabric contains 'silk mark certified'
+      assign ivy_product_type = 'Pure '
+    endif
+    if ivy_category != blank and ivy_category_lower != 'others'
+      assign ivy_product_type = ivy_product_type | append: ivy_category | append: ' '
+    endif
+    assign ivy_product_type = ivy_product_type | append: product.type
+  endif
 -%}
+{%- capture ivy_product_title -%}
+  {%- if section.settings.ivy_mobile_pdp and ivy_short_title != blank -%}
+    <span class="ivy-mobile-short-title">{{ ivy_short_title | escape }}</span>
+    <span class="ivy-mobile-full-title">{{ product.title | escape }}</span>
+  {%- else -%}
+    {{ product.title | escape }}
+  {%- endif -%}
+{%- endcapture -%}
 {%- if block.settings.heading_size == "h_custom" -%}
   {%- style -%}
     #block-{{ block.id }} {
@@ -14,14 +38,30 @@
   {%- endstyle -%}
 {%- endif -%}
 <div id="block-{{ block.id }}" class="hdt-product-info__item hdt-product__title" {{ block.shopify_attributes }} style="text-transform: {{ block.settings.txt_tr_pr }}">
+  {%- if section.settings.ivy_mobile_pdp and product.type != blank -%}
+    <div class="ivy-mobile-product-type">{{ ivy_product_type | escape }}</div>
+  {%- endif -%}
   {%- if section.settings.product != blank -%}
     <{{ block.settings.tag }} class="hdt-{{ block.settings.heading_size }} hdt-font-{{ block.settings.font_weight }}">
       <a href="{{ product.url }}" class="hdt-inline-block hdt-s-text">
-        {{ product.title }}
+        {{ ivy_product_title }}
       </a>
     </{{ block.settings.tag }}>
   {%- else -%}
-    <{{ block.settings.tag }} class="hdt-{{ block.settings.heading_size }} hdt-font-{{ block.settings.font_weight }}">{{ product.title }}</{{ block.settings.tag }}>
+    <{{ block.settings.tag }} class="hdt-{{ block.settings.heading_size }} hdt-font-{{ block.settings.font_weight }}">{{ ivy_product_title }}</{{ block.settings.tag }}>
+  {%- endif -%}
+  {%- if section.settings.ivy_mobile_pdp and ivy_subtitle != blank -%}
+    <p class="ivy-mobile-product-subtitle">{{ ivy_subtitle | escape }}</p>
+  {%- endif -%}
+  {%- if section.settings.ivy_mobile_pdp and section.settings.ivy_mobile_reviews_label != blank -%}
+    <a class="ivy-mobile-reviews-link" href="{{ routes.root_url }}#shopify-section-custom_liquid_UJhBxJ" aria-controls="ivy-store-reviews-{{ section.id }}" aria-haspopup="dialog">
+      <span class="ivy-mobile-reviews-stars" aria-hidden="true">
+        {%- for star in (1..5) -%}
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26 6.91 1-5 4.88 1.18 6.89L12 17.77l-6.18 3.26L7 14.14 2 9.26l6.91-1L12 2Z"/></svg>
+        {%- endfor -%}
+      </span>
+      <span class="ivy-mobile-reviews-label">{{ section.settings.ivy_mobile_reviews_label | escape }}</span><span aria-hidden="true">→</span>
+    </a>
   {%- endif -%}
 </div>
 {% schema %}

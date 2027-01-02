@@ -21,7 +21,11 @@
 
 %}
 
-<div class="hdt-section-inner hdt-s-gradient hdt-section-spacing hdt-section-spacing-{{ section.id }}" {%- if section.settings.colors_by_section %} color-scheme="{{ section.settings.color_scheme }}" style="--background-opacity: {{ section.settings.background_opacity }};"{%- endif %} hdt-reveal="fade-in">
+{%- if section.settings.ivy_mobile_pdp -%}
+  {{ 'ivy-mobile-pdp.css' | asset_url | stylesheet_tag }}
+  <script type="module" src="{{ 'ivy-mobile-pdp.js' | asset_url }}"></script>
+{%- endif -%}
+<div class="hdt-section-inner hdt-s-gradient hdt-section-spacing hdt-section-spacing-{{ section.id }}{% if section.settings.ivy_mobile_pdp %} ivy-mobile-pdp{% endif %}" {%- if section.settings.colors_by_section %} color-scheme="{{ section.settings.color_scheme }}" style="--background-opacity: {{ section.settings.background_opacity }};"{%- endif %} hdt-reveal="fade-in">
   <div class="hdt-container{% if section.settings.fullwidth %}-full hdt-px-15{% endif %}">
     <div class="hdt-secion-main-product--{{ section.id }} hdt-row-grid hdt-grid-cols-1 md:hdt-grid-cols-3">
       {% content_for 'block', type: '_product_sidebar',  id: 'main-product-sidebar' %}
@@ -75,6 +79,12 @@
         <div class="hdt-sticky-atc__infos">
           <wrapp-hdt-pr-frm class="hdt-contents">
             {%- form 'product', product, id: product_form_id_sticky, class: 'hdt-sticky-atc__form hdt-flex hdt-align-center', data-gift-card-recipient: false -%}
+              {%- if section.settings.ivy_mobile_pdp -%}
+                <div class="ivy-mobile-sticky-price" data-ivy-saree="{% if product.type == 'Saree' %}true{% else %}false{% endif %}" hidden>
+                  <span>Price</span>
+                  <strong aria-live="polite"></strong>
+                </div>
+              {%- endif -%}
               {% if section.settings.hdt_layout_atc_mob == 'hdt_layout_atc_mob_minimal'  %}
                 <div class="hdt-sticky-atc__infos-content" style="display: none;">
                   <div class="hdt-sticky-atc__img hdt-radius-full hdt-oh hdt-relative">
@@ -96,7 +106,7 @@
                 </div>
               {% endif %}
               {% if section.settings.hdt_layout_atc_mob == 'hdt_layout_atc_mob_default' or section.settings.hdt_layout_atc_mob == 'hdt_layout_atc_mob_minimal' %}
-                <div class="hdt-sticky-atc__variant-price">
+                <div class="hdt-sticky-atc__variant-price"{% if section.settings.ivy_mobile_pdp and product.has_only_default_variant %} data-ivy-single-variant{% endif %}>
                 {%- unless product.has_only_default_variant -%}
                   <input type="hidden" name="id" value="{{ selected_variant.id }}">
                   <button type="button" onclick="document.getElementById('product-info-{{ section.id }}').scrollIntoView({ behavior: 'smooth' });" tag-select>
@@ -141,6 +151,22 @@
     </div>
   </hdt-sticky-btn-atc>
   {%- endif -%}
+  {%- if section.settings.ivy_mobile_pdp and section.settings.ivy_mobile_reviews_label != blank -%}
+    {%- assign ivy_reviews_modal_id = 'ivy-store-reviews-' | append: section.id -%}
+    <hdt-modal class="hdt-modal hdt-product__modal hdt-modal__link-popup hdt-contents ivy-mobile-reviews-modal" color-scheme="{{ settings.color_scheme_dialog }}">
+      <dialog id="{{ ivy_reviews_modal_id }}" class="hdt-dialog hdt-dialog-modal" aria-labelledby="{{ ivy_reviews_modal_id }}-title" scroll-lock>
+        <div class="hdt-dialog-modal__header">
+          <h3 id="{{ ivy_reviews_modal_id }}-title" class="hdt-product__modal-title">Customer reviews</h3>
+          <button ref="closeButton" class="hdt-s-text hdt-dialog-btn__close" aria-controls="{{ ivy_reviews_modal_id }}" aria-label="{{ 'accessibility.close' | t | escape }}">{%- render 'icon' with 'close' -%}</button>
+        </div>
+        <div class="hdt-dialog-modal__inner hdt-current-scrollbar">
+          <p class="ivy-reviews-status" role="status">Reviews will load when opened.</p>
+          {%- render 'ivy-store-reviews-embed', lazy_load: true -%}
+          <p><a href="{{ routes.root_url }}#shopify-section-custom_liquid_UJhBxJ">View reviews on our homepage</a></p>
+        </div>
+      </dialog>
+    </hdt-modal>
+  {%- endif -%}
 </div>
 {% schema %}
 {
@@ -156,6 +182,53 @@
   ],
   "max_blocks": 1,
   "settings": [
+    {
+      "type": "header",
+      "content": "Mobile product page"
+    },
+    {
+      "type": "checkbox",
+      "id": "ivy_mobile_pdp",
+      "label": "Enable mobile product design",
+      "info": "Updates the product layout on mobile without changing desktop.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "ivy_mobile_reviews_label",
+      "label": "Store reviews link text",
+      "info": "Leave blank to hide the link. Update the count as your store reviews grow.",
+      "default": "790+ IndyVogue store reviews"
+    },
+    {
+      "type": "text",
+      "id": "ivy_mobile_shipping",
+      "label": "Shipping message",
+      "default": "Free shipping on orders over $75 USD"
+    },
+    {
+      "type": "text",
+      "id": "ivy_mobile_saree_shipping",
+      "label": "Saree shipping message",
+      "default": "All sarees ship free"
+    },
+    {
+      "type": "text",
+      "id": "ivy_mobile_duties",
+      "label": "Duties message",
+      "default": "We cover duties on US orders"
+    },
+    {
+      "type": "text",
+      "id": "ivy_mobile_returns",
+      "label": "Saree returns summary",
+      "default": "All sarees can be returned. Contact us within 48 hours of delivery and return within 7 days."
+    },
+    {
+      "type": "page",
+      "id": "ivy_mobile_return_page",
+      "label": "Returns policy page"
+    },
     {
       "type": "header",
       "content": "t:sections.main-product.settings.header_fbt.content"

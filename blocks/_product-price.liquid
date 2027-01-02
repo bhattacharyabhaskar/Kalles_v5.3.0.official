@@ -16,7 +16,28 @@
   endif
 -%}
 <div class="hdt-product-info__item hdt-product__price" {{ block.shopify_attributes }}>
-  {%- render 'price', product: product, use_variant: true, form_id: product_form_id, show_badges: false, only_show_sale: true, show_volume_note: false, un_no_pick: un_no_pick -%}
+  {%- render 'price', product: product, use_variant: true, form_id: product_form_id, show_badges: false, only_show_sale: true, show_volume_note: false, un_no_pick: un_no_pick, ivy_price_data: section.settings.ivy_mobile_pdp -%}
+  {%- if section.settings.ivy_mobile_pdp -%}
+    <div class="ivy-mobile-benefits">
+      {%- if product.type == 'Saree' -%}
+        {%- assign ivy_shipping_message = section.settings.ivy_mobile_saree_shipping -%}
+      {%- else -%}
+        {%- assign ivy_shipping_message = section.settings.ivy_mobile_shipping -%}
+      {%- endif -%}
+      {%- if ivy_shipping_message != blank -%}
+        <div class="ivy-mobile-benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12v10H2zM14 9h4l4 4v2h-8z"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>
+          <span>{{ ivy_shipping_message | escape }}</span>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.ivy_mobile_duties != blank -%}
+        <div class="ivy-mobile-benefit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.6 8 11 4.6-2.4 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>{{ section.settings.ivy_mobile_duties | escape }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
 </div>
 {% schema %}
   {

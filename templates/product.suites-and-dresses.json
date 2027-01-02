@@ -306,6 +306,8 @@
         "group_product_9RYttB"
       ],
       "settings": {
+        "ivy_mobile_pdp": true,
+        "ivy_mobile_shipping": "Free shipping on orders over $75 USD",
         "product_list_fbt": [],
         "sticky_atc": true,
         "hdt_enable_choose_variant": false,

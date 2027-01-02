@@ -96,7 +96,13 @@
      {%- assign ivy_discount_pct = price | minus: ivy_final | times: 100 | divided_by: price -%}
    {%- endif -%}
 {%- endunless -%}
-<div class="hdt-price-wrapp {{ price_class }}{% if show_badges %} hdt-price--show-badge{% endif %}">
+{%- if ivy_price_data -%}
+  {%- assign ivy_display_price = price -%}
+  {%- if ivy_final > 0 and ivy_final != price -%}
+    {%- assign ivy_display_price = ivy_final -%}
+  {%- endif -%}
+{%- endif -%}
+<div class="hdt-price-wrapp {{ price_class }}{% if show_badges %} hdt-price--show-badge{% endif %}"{% if ivy_price_data %} data-ivy-price="{{ ivy_display_price }}" data-ivy-regular-price="{{ price }}" data-ivy-price-varies="{{ product.price_varies }}" data-ivy-selected="{{ un_no_pick }}"{% endif %}>
   <div class="hdt-price__container">
     {%- if use_variant == false and price_varies_item != '' -%}
       <div class="hdt-price__nopick hdt-price__list">

@@ -290,6 +290,8 @@
         "group_product_9RYttB"
       ],
       "settings": {
+        "ivy_mobile_pdp": true,
+        "ivy_mobile_saree_shipping": "All sarees ship free",
         "product_list_fbt": [],
         "sticky_atc": true,
         "hdt_enable_choose_variant": false,

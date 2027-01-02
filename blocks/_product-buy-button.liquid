@@ -131,11 +131,46 @@
 
     <!-- ✅ BEGIN SPECIAL SAREE ADD ON SECTION -->
     {% if product.type == "Saree" %}
-      {% render 'ivy-saree-addons', fabric_type: product.metafields.saree.fabric_type, blouse_piece_value: product.metafields.saree.BlousePiece %}
+      {% if section.settings.ivy_mobile_pdp and collections['saree-addons'].products.size > 0 %}
+        <details class="ivy-mobile-addons" open>
+          <summary>Explore blouse &amp; stitching options <span aria-hidden="true"></span></summary>
+          {% render 'ivy-saree-addons', fabric_type: product.metafields.saree.fabric_type, blouse_piece_value: product.metafields.saree.BlousePiece %}
+        </details>
+      {% else %}
+        {% render 'ivy-saree-addons', fabric_type: product.metafields.saree.fabric_type, blouse_piece_value: product.metafields.saree.BlousePiece %}
+      {% endif %}
       {% render 'ivy-saree-addons-script' %}
+      {% if section.settings.ivy_mobile_pdp %}
+        <p class="ivy-mobile-estimate-note" hidden>Estimated total includes selected add-ons. Final discounts, shipping and taxes are calculated in the cart or at checkout.</p>
+      {% endif %}
     {% endif %}
     <!-- ✅ END SPECIAL SAREE ADD ON SECTION -->
 
+    {%- if section.settings.ivy_mobile_pdp and product.type == 'Saree' and section.settings.ivy_mobile_returns != blank -%}
+      {%- assign ivy_return_page = section.settings.ivy_mobile_return_page | default: pages['return-policy'] -%}
+      {%- assign ivy_return_modal_id = 'ivy-return-policy-' | append: section.id | append: '-' | append: block.id -%}
+      <div class="ivy-mobile-returns">
+        <p><strong>Shop with confidence</strong></p>
+        <p>{{ section.settings.ivy_mobile_returns | escape }}</p>
+        {%- if ivy_return_page.content != blank -%}
+          <button type="button" class="ivy-mobile-return-link" aria-controls="{{ ivy_return_modal_id }}" aria-haspopup="dialog">View return policy</button>
+          <noscript><a href="{{ ivy_return_page.url }}">View return policy</a></noscript>
+          <hdt-modal class="hdt-modal hdt-product__modal hdt-modal__link-popup hdt-contents" color-scheme="{{ settings.color_scheme_dialog }}">
+            <dialog id="{{ ivy_return_modal_id }}" class="hdt-dialog hdt-dialog-modal" aria-labelledby="{{ ivy_return_modal_id }}-title" scroll-lock>
+              <div class="hdt-dialog-modal__header">
+                <h3 id="{{ ivy_return_modal_id }}-title" class="hdt-product__modal-title">{{ ivy_return_page.title | escape }}</h3>
+                <button ref="closeButton" class="hdt-s-text hdt-dialog-btn__close" aria-controls="{{ ivy_return_modal_id }}" aria-label="{{ 'accessibility.close' | t | escape }}">{%- render 'icon' with 'close' -%}</button>
+              </div>
+              <div class="hdt-dialog-modal__inner hdt-current-scrollbar">
+                <div class="hdt-rte">{{ ivy_return_page.content }}</div>
+              </div>
+            </dialog>
+          </hdt-modal>
+        {%- elsif ivy_return_page.url != blank -%}
+          <a href="{{ ivy_return_page.url }}">View return policy</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   {%- else -%}
     <div class="hdt-product-form">
       <div class="hdt-product-form__buttons form">

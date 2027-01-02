@@ -160,8 +160,8 @@
                 </div>
               </div>
             </hdt-slider-thumb>
-            {%- if mobile_media_layout != 'thumbnails' -%}
-              <hdt-slider-counter class="hdt-slider-counter hdt-slider-fraction hdt-inline-flex hdt-align-center lg:hdt-hidden" slider="slider-{{ block.id }}-{{ product.id }}">
+            {%- if mobile_media_layout != 'thumbnails' or section.settings.ivy_mobile_pdp -%}
+              <hdt-slider-counter class="hdt-slider-counter hdt-slider-fraction hdt-inline-flex hdt-align-center lg:hdt-hidden{% if mobile_media_layout == 'thumbnails' %} ivy-mobile-gallery-counter{% endif %}" slider="slider-{{ block.id }}-{{ product.id }}">
                 <button disabled name="previous" aria-label="previous" aria-controls="slider-{{ block.id }}-{{ product.id }}" class="no-js-hidden">
                   <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.354.646a.5.5 0 00-.708 0L5 4.293 1.354.646a.5.5 0 00-.708.708l4 4a.5.5 0 00.708 0l4-4a.5.5 0 000-.708z" fill="currentColor"></path></svg>
                 </button>
