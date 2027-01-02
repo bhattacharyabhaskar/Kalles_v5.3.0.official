@@ -15,6 +15,7 @@
         "slide_item_Fk9P6f": {
           "type": "_slide-item",
           "name": "t:sections.slideshow.blocks.slide.name",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Holiday10_Banner_Desktop_1920x1080_802ea4cd-9a05-42c1-8413-ad977f59020e.jpg",
             "image_mb": "shopify://shop_images/Holiday10_Banner_Mobile_1080x1350_173e505d-175a-45a6-abdf-44e998765c30.jpg",
@@ -302,7 +303,6 @@
         },
         "slide_item_GJUjrM": {
           "type": "_slide-item",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/banner-03-gold-pink-twirl.webp",
             "image_mb": "shopify://shop_images/mobile-03-gold-pink-twirl.webp",
